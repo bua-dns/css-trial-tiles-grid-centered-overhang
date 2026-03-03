@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tile Grid Test - CSS Grid</title>
+  <style>
+    :root {
+      --page-max: 72rem;
+      --gap: 1rem;
+      --tile-min: 14rem;
+      --tile-max: 20rem;
+      --bg: #eef2f0;
+      --surface: #ffffff;
+      --text: #1f2628;
+      --muted: #5e6a6d;
+      --accent: #1f5d75;
+      --border: #d3dce0;
+      font-family: "Merriweather Sans", "Trebuchet MS", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at 85% 10%, #dce9ee 0%, transparent 32%),
+        linear-gradient(180deg, #f7fbfc 0%, var(--bg) 100%);
+      color: var(--text);
+    }
+
+    .wrap {
+      width: min(100% - 2rem, var(--page-max));
+      margin-inline: auto;
+      padding-block: 2rem 3rem;
+      padding-inline: 1rem;
+      border: 1px dashed #bfd0d8;
+      border-radius: 0.9rem;
+      background: rgb(255 255 255 / 45%);
+    }
+
+    h1 {
+      margin: 0 0 0.5rem;
+      font-size: clamp(1.3rem, 2vw, 1.8rem);
+      letter-spacing: 0.01em;
+    }
+
+    .intro {
+      margin: 0 0 1.25rem;
+      color: var(--muted);
+    }
+
+    .tiles {
+      display: grid;
+      gap: var(--gap);
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--tile-min)), 1fr));
+      justify-content: start;
+      align-items: stretch;
+    }
+
+    .tile {
+      border: 1px solid var(--border);
+      border-radius: 0.8rem;
+      background: linear-gradient(180deg, #fff 0%, #f8fafb 100%);
+      box-shadow: 0 6px 14px rgb(31 38 40 / 8%);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .tile__header {
+      position: relative;
+      width: 100%;
+      padding-top: 56.25%;
+      overflow: hidden;
+      background: #d5e2e8;
+    }
+
+    .tile__image {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .tile__body {
+      padding: 0.95rem 1rem 1.15rem;
+      display: grid;
+      gap: 0.6rem;
+      flex: 1;
+    }
+
+    .tile__body h2 {
+      margin: 0;
+      font-size: 1.05rem;
+      line-height: 1.2;
+      color: var(--accent);
+    }
+
+    .tile__body p {
+      margin: 0;
+      color: var(--text);
+      font-size: 0.95rem;
+      line-height: 1.45;
+    }
+
+    .tile__footer {
+      border-top: 1px solid var(--border);
+      padding: 0.75rem 1rem 0.9rem;
+      display: flex;
+      justify-content: center;
+    }
+
+    .tile__link {
+      display: inline-block;
+      padding: 0.4rem 0.85rem;
+      border-radius: 0.45rem;
+      border: 1px solid #c3d3dc;
+      color: #18495e;
+      background: #e4edf2;
+      text-decoration: none;
+      font-size: 0.95rem;
+      line-height: 1;
+    }
+
+    .tile__link:hover {
+      background: #d9e7ee;
+    }
+
+    .tile__link:focus-visible {
+      outline: 2px solid #18495e;
+      outline-offset: 2px;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <h1>Grid-Test: umbrechende Tiles mit Min/Max-Breite</h1>
+    <p class="intro">Dieses Beispiel nutzt kein JavaScript und keine Media Query.</p>
+
+    <section class="tiles" aria-label="Tile-Liste">
+      <article class="tile">
+        <header class="tile__header"><img class="tile__image" src="images/image 1.png" alt="Collage aus Archivmaterial" loading="lazy" /></header>
+        <div class="tile__body"><h2>Tile 1</h2><p>Kurz.</p></div>
+        <footer class="tile__footer"><a class="tile__link" href="#">Raum besuchen</a></footer>
+      </article>
+      <article class="tile">
+        <header class="tile__header"><img class="tile__image" src="images/image 2.png" alt="Überlagerte Bild- und Textfragmente" loading="lazy" /></header>
+        <div class="tile__body"><h2>Tile 2</h2><p>Etwas mehr Inhalt mit einem Satz.</p></div>
+        <footer class="tile__footer"><a class="tile__link" href="#">Raum besuchen</a></footer>
+      </article>
+      <article class="tile">
+        <header class="tile__header"><img class="tile__image" src="images/image 3.png" alt="Detailaufnahme mit pinken Markierungen" loading="lazy" /></header>
+        <div class="tile__body"><h2>Tile 3</h2><p>Sehr viel mehr Inhalt, damit man gut sieht, dass die Breite nicht vom Inhalt abhängt, sondern durch Min- und Max-Werte geregelt wird.</p></div>
+        <footer class="tile__footer"><a class="tile__link" href="#">Raum besuchen</a></footer>
+      </article>
+      <article class="tile">
+        <header class="tile__header"><img class="tile__image" src="images/image 4.png" alt="Archivobjekt mit transparentem Datenträger" loading="lazy" /></header>
+        <div class="tile__body"><h2>Tile 4</h2><p>Kurz.</p></div>
+        <footer class="tile__footer"><a class="tile__link" href="#">Raum besuchen</a></footer>
+      </article>
+      <article class="tile">
+        <header class="tile__header"><img class="tile__image" src="images/image 2.png" alt="Überlagerte Bild- und Textfragmente" loading="lazy" /></header>
+        <div class="tile__body"><h2>Tile 5</h2><p>Mittellanger Text.</p></div>
+        <footer class="tile__footer"><a class="tile__link" href="#">Raum besuchen</a></footer>
+      </article>
+      <article class="tile">
+        <header class="tile__header"><img class="tile__image" src="images/image 3.png" alt="Detailaufnahme mit pinken Markierungen" loading="lazy" /></header>
+        <div class="tile__body"><h2>Tile 6</h2><p>Noch ein Tile mit variabler Textlänge.</p></div>
+        <footer class="tile__footer"><a class="tile__link" href="#">Raum besuchen</a></footer>
+      </article>
+      <article class="tile">
+        <header class="tile__header"><img class="tile__image" src="images/image 4.png" alt="Archivobjekt mit transparentem Datenträger" loading="lazy" /></header>
+        <div class="tile__body"><h2>Tile 7</h2><p>Kurz.</p></div>
+        <footer class="tile__footer"><a class="tile__link" href="#">Raum besuchen</a></footer>
+      </article>
+      <article class="tile">
+        <header class="tile__header"><img class="tile__image" src="images/image 1.png" alt="Collage aus Archivmaterial" loading="lazy" /></header>
+        <div class="tile__body"><h2>Tile 8</h2><p>Mittellanger Text, zweizeilig.</p></div>
+        <footer class="tile__footer"><a class="tile__link" href="#">Raum besuchen</a></footer>
+      </article>
+      <article class="tile">
+        <header class="tile__header"><img class="tile__image" src="images/image 3.png" alt="Detailaufnahme mit pinken Markierungen" loading="lazy" /></header>
+        <div class="tile__body"><h2>Tile 9</h2><p>Längerer Inhalt zum Testen unterschiedlicher Höhen pro Card.</p></div>
+        <footer class="tile__footer"><a class="tile__link" href="#">Raum besuchen</a></footer>
+      </article>
+      <article class="tile">
+        <header class="tile__header"><img class="tile__image" src="images/image 4.png" alt="Archivobjekt mit transparentem Datenträger" loading="lazy" /></header>
+        <div class="tile__body"><h2>Tile 10</h2><p>Kurz.</p></div>
+        <footer class="tile__footer"><a class="tile__link" href="#">Raum besuchen</a></footer>
+      </article>
+      <article class="tile">
+        <header class="tile__header"><img class="tile__image" src="images/image 2.png" alt="Überlagerte Bild- und Textfragmente" loading="lazy" /></header>
+        <div class="tile__body"><h2>Tile 11</h2><p>Ein weiterer Inhaltstest.</p></div>
+        <footer class="tile__footer"><a class="tile__link" href="#">Raum besuchen</a></footer>
+      </article>
+    </section>
+  </main>
+</body>
+</html>
